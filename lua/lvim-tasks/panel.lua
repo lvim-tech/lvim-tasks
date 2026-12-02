@@ -45,9 +45,8 @@ local state = {
     parking = false,
 }
 
--- The shared dock-stack manager. Optional: without it (an older lvim-utils) the panel still opens — it
--- just does so standalone, outside the stack.
-local ok_dock, dock = pcall(require, "lvim-utils.dock")
+-- The shared dock-stack manager: the panel is a consumer of the stack.
+local dock = require("lvim-utils.dock")
 
 ---@param msg string
 ---@param level integer?
@@ -728,7 +727,7 @@ local function open_frame(layout)
             -- was PARKED (kept, keep_closed) or dropped — keep our key only when parked, so the panel is
             -- re-summonable and a later close still notifies the dock. A dock-driven PARK / rebuild must
             -- not report (state.parking guard).
-            if ok_dock and state.dock_key and not state.parking then
+            if state.dock_key and not state.parking then
                 local ok, kept = pcall(dock.closed, state.dock_key)
                 if not (ok and kept) then
                     state.dock_key = nil
@@ -809,10 +808,6 @@ function M.open(layout, opts)
         return
     end
     local target = layout or state.layout or config.layout
-    if not ok_dock then
-        open_frame(layout) -- no dock manager: standalone, geometry still central
-        return
-    end
     -- Through the dock: opening in a layout that already holds a terminal / shell / picker PARKS that
     -- occupant rather than overlapping it, and our `show` builds the frame.
     -- `opts.focus == false` reveals the panel WITHOUT taking the cursor — for a run started somewhere
@@ -822,7 +817,7 @@ end
 
 --- Close the panel (a no-op when it is not open).
 function M.close()
-    if ok_dock and state.dock_key then
+    if state.dock_key then
         local key = state.dock_key
         state.dock_key = nil
         pcall(dock.close, key)

@@ -39,7 +39,8 @@ the execution backend of **lvim-build** and a generic "run this and show me" API
 - [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the panel + choosers)
 - Optional: [sqlite.lua](https://github.com/kkharji/sqlite.lua) for `persist_history`,
   [lvim-qf-loc](https://github.com/lvim-tech/lvim-qf-loc) for the styled quickfix,
-  [lvim-hud](https://github.com/lvim-tech/lvim-hud) for the statusline chip
+  [lvim-hud](https://github.com/lvim-tech/lvim-hud) for the statusline chip,
+  [lvim-term](https://github.com/lvim-tech/lvim-term) for the interactive-terminal key
 
 ## Installation
 
@@ -56,6 +57,8 @@ lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no exte
 manager is needed.
 
 ### Native (vim.pack)
+
+lvim-pack reads `lua/lvim-tasks/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
 
 ```lua
 vim.pack.add({

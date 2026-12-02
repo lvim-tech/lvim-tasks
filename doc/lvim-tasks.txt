@@ -37,6 +37,18 @@ lvim-qf-loc when installed). Requires Neovim >= 0.12.
 lvim-tasks is the execution backend of lvim-build: build DETECTS actions,
 tasks RUNS them.
 
+Requirements: lvim-utils and lvim-ui. Optional: sqlite.lua (`persist_history`),
+lvim-qf-loc (styled quickfix), lvim-hud (statusline chip), lvim-term (the
+interactive-terminal key). Install with lvim-installer or natively: >lua
+  vim.pack.add({
+      { src = "https://github.com/lvim-tech/lvim-utils" },
+      { src = "https://github.com/lvim-tech/lvim-ui" },
+      { src = "https://github.com/lvim-tech/lvim-tasks" },
+  })
+<
+lvim-pack reads `lua/lvim-tasks/pack.lua` and installs the required plugins by itself;
+other plugin managers do not, so list them.
+
 ==============================================================================
 2. SETUP                                              *lvim-tasks-setup*
 >lua

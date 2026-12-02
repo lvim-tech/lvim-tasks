@@ -72,7 +72,7 @@ function M.check()
     health.info("builtin matchers: " .. table.concat(matchers.builtins(), ", "))
 
     -- durable history (opt-in): sqlite via lvim-utils.store
-    if config.persist_history then
+    if config.persist_history and ok_utils then
         local ok_store, store = pcall(require, "lvim-utils.store")
         if ok_store then
             store.health(health, false)
@@ -83,7 +83,7 @@ function M.check()
         else
             health.warn("persist_history is on but the store did not open — history stays in-memory")
         end
-    else
+    elseif not config.persist_history then
         health.info("persistent history is off (config.persist_history = false)")
     end
 

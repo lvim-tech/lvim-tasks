@@ -11,5 +11,6 @@ return {
         "lvim-tech/lvim-hud",
         "lvim-tech/lvim-qf-loc",
         "lvim-tech/lvim-term",
+        "kkharji/sqlite.lua",
     },
 }
